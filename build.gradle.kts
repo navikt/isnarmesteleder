@@ -7,7 +7,7 @@ val flyway = "11.20.3"
 val hikari = "7.1.0"
 val jacksonDataType = "2.23.0"
 val jacksonDatabindVersion = "3.3.0"
-val jedis = "5.2.0"
+val jedis = "8.1.0"
 val kafka = "4.4.0"
 val ktor = "3.6.2"
 val logback = "1.6.8"
@@ -74,6 +74,13 @@ dependencies {
         exclude(group = "log4j")
     }
     implementation("org.apache.kafka:kafka-clients:$kafka", excludeLog4j)
+    constraints {
+        implementation("at.yawk.lz4:lz4-java") {
+            version {
+                require("1.11.4")
+            }
+        }
+    }
 
     testImplementation("com.nimbusds:nimbus-jose-jwt:$nimbusJoseJwt")
     testImplementation("io.ktor:ktor-server-test-host:$ktor")
