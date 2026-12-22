@@ -20,7 +20,7 @@ Applikasjon for å vise informasjon relasjoner mellom ansatte og deres narmeste 
 
 #### Requirements
 
-* JDK 17
+* JDK 25
 
 ### Build
 

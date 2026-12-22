@@ -43,7 +43,7 @@ dependencies {
     implementation("io.ktor:ktor-server-call-id:$ktor")
     implementation("io.ktor:ktor-server-status-pages:$ktor")
     implementation("io.ktor:ktor-server-netty:$ktor")
-    implementation("io.ktor:ktor-client-apache:$ktor")
+    implementation("io.ktor:ktor-client-apache5:$ktor")
     implementation("io.ktor:ktor-client-content-negotiation:$ktor")
     implementation("io.ktor:ktor-serialization-jackson:$ktor")
 
@@ -90,7 +90,7 @@ dependencies {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(25)
 }
 
 tasks {

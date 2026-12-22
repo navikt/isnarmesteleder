@@ -77,7 +77,8 @@ fun generateNarmestelederTestdata(): ConsumerRecords<String, String> {
                 narmesteLederLeesahRecordNoVirksomhetsnavn,
                 ansattLeesahRecord,
             )
-        )
+        ),
+        emptyMap(),
     )
 }
 
@@ -138,6 +139,7 @@ fun generateNarmestelederTestdataMedLederBytte(): ConsumerRecords<String, String
                     objectMapper.writeValueAsString(it.second),
                 )
             }
-        )
+        ),
+        emptyMap(),
     )
 }

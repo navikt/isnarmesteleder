@@ -19,10 +19,11 @@ import no.nav.syfo.client.wellknown.getWellKnown
 import no.nav.syfo.narmestelederrelasjon.NarmesteLederRelasjonService
 import no.nav.syfo.narmestelederrelasjon.kafka.launchKafkaTask
 import org.slf4j.LoggerFactory
+import redis.clients.jedis.ConnectionPoolConfig
 import redis.clients.jedis.DefaultJedisClientConfig
 import redis.clients.jedis.HostAndPort
-import redis.clients.jedis.JedisPool
-import redis.clients.jedis.JedisPoolConfig
+import redis.clients.jedis.RedisClient
+import redis.clients.jedis.SslOptions
 
 const val applicationPort = 8080
 
@@ -30,17 +31,22 @@ fun main() {
     val applicationState = ApplicationState()
     val environment = Environment()
     val valkeyConfig = environment.valkeyConfig
+    val jedisClientConfig = DefaultJedisClientConfig.builder()
+        .user(valkeyConfig.valkeyUsername)
+        .password(valkeyConfig.valkeyPassword)
+        .database(valkeyConfig.valkeyDB)
+        .apply {
+            if (valkeyConfig.ssl) {
+                sslOptions(SslOptions.defaults())
+            }
+        }
+        .build()
     val cache = ValkeyStore(
-        JedisPool(
-            JedisPoolConfig(),
-            HostAndPort(valkeyConfig.host, valkeyConfig.port),
-            DefaultJedisClientConfig.builder()
-                .ssl(valkeyConfig.ssl)
-                .user(valkeyConfig.valkeyUsername)
-                .password(valkeyConfig.valkeyPassword)
-                .database(valkeyConfig.valkeyDB)
-                .build()
-        )
+        RedisClient.builder()
+            .hostAndPort(HostAndPort(valkeyConfig.host, valkeyConfig.port))
+            .clientConfig(jedisClientConfig)
+            .poolConfig(ConnectionPoolConfig())
+            .build(),
     )
 
     val azureAdClient = AzureAdClient(
