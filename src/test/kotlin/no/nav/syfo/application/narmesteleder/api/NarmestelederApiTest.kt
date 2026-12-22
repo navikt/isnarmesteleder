@@ -116,7 +116,8 @@ class NarmestelederApiTest {
                         narmesteLederLeesahRecordDuplicate,
                         narmesteLederLeesahRecordNoVirksomhetsnavn,
                     )
-                )
+                ),
+                emptyMap(),
             )
             every { mockConsumer.commitSync() } returns Unit
         }
